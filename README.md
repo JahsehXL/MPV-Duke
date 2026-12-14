@@ -1,26 +1,27 @@
-# MPV Duke Enhanced Extra · 非官方社区更新版
+# MPV Duke Enhanced · 普通版与 Extra
 
-本项目在 **Duke Fox 于 2025 年 12 月提供的旧版 Extra 完整整合包** 上更新组件、修复兼容性问题。原整合、界面设计和快捷键方案由 Duke Fox 提供。社区维护者为 JahsehXL，版本号仅用于区分本仓库的发布。
+基于 **Duke Fox 在 2025 年 12 月发布的两个旧版完整整合包** 分别更新和修复。原整合、界面和快捷键方案由 Duke Fox 提供，JahsehXL 维护此非官方社区版。
 
-**[下载 Windows x64 完整便携包](https://github.com/JahsehXL/MPV-Duke-Enhanced-Extra-Community/releases/latest)** · [原作者介绍与更新日志](https://blog.dukefox.com/p/1cc9.html) · [原版下载目录](https://box.narukami.work/%E7%A7%BB%E5%8A%A8%E4%BA%91%E7%9B%98/%E8%BD%AF%E4%BB%B6/MPV%20Duke%20Enhanced)
+[原作者介绍与更新日志](https://blog.dukefox.com/p/1cc9.html) · [原版下载目录](https://box.narukami.work/%E7%A7%BB%E5%8A%A8%E4%BA%91%E7%9B%98/%E8%BD%AF%E4%BB%B6/MPV%20Duke%20Enhanced)
 
-## 下载与使用
+## 下载 Windows x64 完整包
 
-1. 在 Release 的 Assets 中下载全部 7 个分卷（`.7z.001` 到 `.7z.007`，共约 2.91 GiB），放进同一目录，保留原文件名。GitHub 自动生成的 Source code 仅包含仓库资料。
-2. 用 [7-Zip](https://www.7-zip.org/) 打开第一卷 `.7z.001`，选择解压。其余分卷会自动接续。建议预留 8 GB 空间。
-3. 在解出的 `MPV-Duke-Enhanced-Extra` 目录运行 `mpv.exe`。完整包已含 Python、VapourSynth、插件、模型、着色器和配置，无需下载旧版。已有自定义配置的用户请先解压到新目录，避免覆盖个人设置。
+| 版本 | 下载 | 怎么选 |
+| --- | --- | --- |
+| **Enhanced 普通版** | [单文件下载 · 218.8 MiB](https://github.com/JahsehXL/MPV-Duke/releases/download/v2026.12.14/MPV-Duke-Enhanced-Community-2026.12.14.7z) | 日常播放、弹幕、硬解、MVTools 补帧、RIFE DX12 补帧和 UAI DX12 超分 |
+| **Enhanced Extra** | [下载全部 7 卷 · 2.91 GiB](https://github.com/JahsehXL/MPV-Duke/releases/tag/v2026.12.14) | 普通版全部功能，另含 RIFE RTX 补帧、UAI RTX 超分及更多滤镜预设 |
 
-可下载同一 Release 的 `SHA256SUMS.txt`，在分卷目录打开 PowerShell 校验。每卷都应显示 OK。
+**日常看视频选普通版即可。** 即使使用 NVIDIA 显卡，也能在普通版中使用 D3D11VA 硬解。需要 TensorRT 加速的 RTX 预设时再选 Extra。
 
-```powershell
-Get-Content .\SHA256SUMS.txt | ForEach-Object {
-    $hash, $name = $_ -split '  ', 2
-    if ((Get-FileHash -LiteralPath $name -Algorithm SHA256 -ErrorAction Stop).Hash -ne $hash) {
-        throw "SHA-256 mismatch $name"
-    }
-    "OK $name"
-}
-```
+### 为什么体积相差这么大？
+
+对比作者的两个原始压缩包，Extra 多出 82 个文件。70 个在 vs-plugins 目录，主要是 CUDA、cuDNN、TensorRT 等运行库和插件。另有 12 个 VapourSynth 预设，涉及补帧、超分、降噪和反交错。两版都有便携 Python、VapourSynth、uosc、弹幕、缩略图和相同的着色器文件。
+
+### 怎么用
+
+- **普通版**　用 [7-Zip](https://www.7-zip.org/) 解压单个 `MPV-Duke-Enhanced-Community-2026.12.14.7z`。
+- **Extra**　将文件名带 `Extra` 的 `.7z.001` 至 `.7z.007` 全部放入同一目录，打开第一卷解压。
+- 任选一版，运行解出目录里的 `mpv.exe`。无需旧版，也无需额外安装 Python。升级时建议解压到新目录以保留个人设置。GitHub 自动生成的 Source code 仅含仓库资料。
 
 ## 2026.12.14 更新记录
 
@@ -37,17 +38,11 @@ Get-Content .\SHA256SUMS.txt | ForEach-Object {
 
 **启动兼容性**　Windows 默认忽略路径大小写，新内核会尝试把便携 Python 的 Scripts 目录中的工具当作 mpv 脚本加载。通过 [portable-loader.lua](portable-loader.lua) 将自动扫描范围限定在 portable_config/scripts，保留 Python 3.14.2、VapourSynth R73 及原有插件、模型和着色器。
 
-## 原包与验证
+## 底包与测试范围
 
-底包为作者下载目录中的 `MPV-Duke-Enhanced-Extra.7z`，目录标注日期为 2025-12-15。原始文件共 2,650,339,067 字节，SHA-256 与作者发布的 hash.txt 一致。
+普通版来自 `MPV-Duke-Enhanced.7z`，Extra 来自 `MPV-Duke-Enhanced-Extra.7z`。两个版本各自保留原包的启动文字、配置和滤镜菜单，分别替换 27 个文件并新增一个脚本加载器。详见[变更文件列表](changes.csv)。
 
-```text
-E9A7DE8582F86AA230385FB52322BB39D9F4B96375F52B60E3B3E54CD94337AF
-```
-
-从原始压缩包解出后按 [文件变更清单](changes.csv) 替换 27 个文件、新增 1 个文件。清单中 old 和 new 为修改前后的 SHA-256，空值表示新增。未从维护者的日常使用目录复制播放历史、缓存或个人设置。
-
-相同更新文件在 RTX 4060 Laptop GPU 上验证了 H.264 播放、D3D11VA 硬解、WASAPI 输出、缩略图、中文弹幕菜单、本地 XML 弹幕、双向倍速、着色器和 MVTools 补帧。720p RIFE RTX 在独立测试副本上实现了 24 → 48 FPS。首次构建 TensorRT 引擎可能需要几分钟。在线弹幕服务、各视频网站和全部 AI 预设未逐项验证。
+普通版从成品压缩包解出后，在 RTX 4060 Laptop GPU 上实测 D3D11VA 硬解、时间轴缩略图、本地 XML 弹幕和双向八档倍速。MVTools、RIFE DX12 均将 24 帧视频补至约 48 帧，UAI DX12 将 768 × 432 放大至 1536 × 864。Extra 另测了 RIFE RTX 补帧。在线弹幕搜索、各视频网站和全部 AI 预设未逐项验证。
 
 ## 来源及许可
 
