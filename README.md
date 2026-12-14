@@ -6,7 +6,7 @@
 
 ## 下载与使用
 
-1. 在 Release 的 Assets 中下载全部 `.7z.001`、`.7z.002` 等连续分卷，放进同一目录，保留原文件名。GitHub 自动生成的 Source code 仅包含仓库资料。
+1. 在 Release 的 Assets 中下载全部 7 个分卷（`.7z.001` 到 `.7z.007`，共约 2.91 GiB），放进同一目录，保留原文件名。GitHub 自动生成的 Source code 仅包含仓库资料。
 2. 用 [7-Zip](https://www.7-zip.org/) 打开第一卷 `.7z.001`，选择解压。其余分卷会自动接续。建议预留 8 GB 空间。
 3. 在解出的 `MPV-Duke-Enhanced-Extra` 目录运行 `mpv.exe`。完整包已含 Python、VapourSynth、插件、模型、着色器和配置，无需下载旧版。已有自定义配置的用户请先解压到新目录，避免覆盖个人设置。
 
