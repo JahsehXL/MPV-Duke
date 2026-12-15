@@ -6,7 +6,11 @@
 
 ## 下载 Windows x64 完整包
 
-| 版本 | 下载 | 怎么选 |
+**[夸克网盘下载 · 普通版和 Extra](https://pan.quark.cn/s/cb3b1b2f899e?pwd=aekg)**　提取码 `aekg`
+
+夸克网盘里的两个版本都是单个 `.7z` 完整包。任选一个下载并解压，运行 `mpv.exe` 即可。只有从 GitHub 下载 Extra 时才需要集齐 7 个分卷。
+
+| 版本 | GitHub 下载 | 怎么选 |
 | --- | --- | --- |
 | **Enhanced 普通版** | [单文件下载 · 218.8 MiB](https://github.com/JahsehXL/MPV-Duke/releases/download/v2026.12.14/MPV-Duke-Enhanced-Community-2026.12.14.7z) | 日常播放、弹幕、硬解、MVTools 补帧、RIFE DX12 补帧和 UAI DX12 超分 |
 | **Enhanced Extra** | [下载全部 7 卷 · 2.91 GiB](https://github.com/JahsehXL/MPV-Duke/releases/tag/v2026.12.14) | 普通版全部功能，另含 RIFE RTX 补帧、UAI RTX 超分及更多滤镜预设 |
@@ -20,7 +24,7 @@
 ### 怎么用
 
 - **普通版**　用 [7-Zip](https://www.7-zip.org/) 解压单个 `MPV-Duke-Enhanced-Community-2026.12.14.7z`。
-- **Extra**　将文件名带 `Extra` 的 `.7z.001` 至 `.7z.007` 全部放入同一目录，打开第一卷解压。
+- **Extra（GitHub 分卷版）**　将文件名带 `Extra` 的 `.7z.001` 至 `.7z.007` 全部放入同一目录，打开第一卷解压。
 - 任选一版，运行解出目录里的 `mpv.exe`。无需旧版，也无需额外安装 Python。升级时建议解压到新目录以保留个人设置。GitHub 自动生成的 Source code 仅含仓库资料。
 
 ## 2026.12.14 更新记录
